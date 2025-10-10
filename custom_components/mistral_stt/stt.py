@@ -1,6 +1,7 @@
 """Mistral Speech-to-Text implementation."""
 
 import logging
+import time
 from collections.abc import AsyncIterable
 
 import aiohttp
@@ -39,8 +40,13 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Mistral STT platform."""
+    _LOGGER.debug(
+        "Setting up Mistral STT platform for entry: %s", config_entry.entry_id
+    )
     api_key = config_entry.data[CONF_API_KEY]
-    async_add_entities([MistralSpeechToTextEntity(hass, config_entry, api_key)])
+    entity = MistralSpeechToTextEntity(hass, config_entry, api_key)
+    _LOGGER.debug("Created Mistral STT entity with model: %s", entity.model)
+    async_add_entities([entity])
 
 
 class MistralSpeechToTextEntity(SpeechToTextEntity):
@@ -50,21 +56,29 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
         self, hass: HomeAssistant, config_entry: ConfigEntry, api_key: str
     ) -> None:
         """Initialize the Mistral STT entity."""
+        _LOGGER.debug(
+            "Initializing Mistral STT entity for entry: %s", config_entry.entry_id
+        )
         self.hass = hass
         self._config_entry = config_entry
         self._api_key = api_key
         self._attr_name = INTEGRATION_NAME
         self._attr_unique_id = f"{DOMAIN}_{config_entry.entry_id}"
+        _LOGGER.debug(
+            "Mistral STT entity initialized with unique_id: %s", self._attr_unique_id
+        )
 
     @property
     def model(self) -> str:
         """Return the configured model."""
         # Check options first, then config data, then default
-        return (
+        model = (
             self._config_entry.options.get(CONF_MODEL)
             or self._config_entry.data.get(CONF_MODEL)
             or DEFAULT_MODEL
         )
+        _LOGGER.debug("Using model: %s", model)
+        return model
 
     @property
     def supported_languages(self) -> list[str]:
@@ -105,19 +119,43 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
         self, metadata: SpeechMetadata, stream: AsyncIterable[bytes]
     ) -> SpeechResult:
         """Process audio stream and return transcription."""
+        start_time = time.time()
+        _LOGGER.debug("Starting audio stream processing with metadata: %s", metadata)
+
         try:
             # Read all audio data from the stream
+            audio_read_start = time.time()
             audio_data = b""
+            chunk_count = 0
             async for chunk in stream:
                 audio_data += chunk
+                chunk_count += 1
+
+            audio_read_time = time.time() - audio_read_start
+            audio_size = len(audio_data)
+            _LOGGER.debug(
+                "Received %d audio chunks, total size: %d bytes in %.3f seconds",
+                chunk_count,
+                audio_size,
+                audio_read_time,
+            )
 
             if not audio_data:
+                total_time = time.time() - start_time
+                _LOGGER.warning(
+                    "No audio data received from stream after %.3f seconds", total_time
+                )
                 return SpeechResult(
                     text="",
                     result=SpeechResultState.ERROR,
                 )
 
             # Prepare the multipart form data
+            _LOGGER.debug(
+                "Preparing API request with model: %s, language: %s",
+                self.model,
+                metadata.language,
+            )
             data = aiohttp.FormData()
             data.add_field("model", self.model)
             data.add_field(
@@ -126,8 +164,16 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
             if metadata.language:
                 data.add_field("language", metadata.language)
 
-            headers = {"Authorization": f"Bearer {self._api_key}"}
+            headers = {
+                "Authorization": f"Bearer {self._api_key[:10]}..."
+            }  # Don't log full API key
             timeout = aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT)
+
+            api_request_start = time.time()
+            _LOGGER.debug(
+                "Making API request to Mistral STT endpoint with timeout: %ds",
+                DEFAULT_TIMEOUT,
+            )
 
             async with (
                 aiohttp.ClientSession() as session,
@@ -138,19 +184,49 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
                     timeout=timeout,
                 ) as response,
             ):
+                api_request_time = time.time() - api_request_start
+                _LOGGER.debug(
+                    "Received API response with status: %d in %.3f seconds",
+                    response.status,
+                    api_request_time,
+                )
+
                 if response.status == 200:
                     result = await response.json()
                     text = result.get("text", "")
+                    total_time = time.time() - start_time
+                    _LOGGER.debug(
+                        "Transcription successful. Text length: %d characters",
+                        len(text),
+                    )
+                    _LOGGER.debug(
+                        "Transcribed text: %s",
+                        text[:100] + "..." if len(text) > 100 else text,
+                    )
+                    _LOGGER.debug(
+                        "Total STT processing time: %.3f seconds (audio read: %.3f, API: %.3f)",
+                        total_time,
+                        audio_read_time,
+                        api_request_time,
+                    )
                     return SpeechResult(
                         text=text,
                         result=SpeechResultState.SUCCESS,
                     )
                 else:
                     error_text = await response.text()
+                    total_time = time.time() - start_time
                     _LOGGER.error(
                         "Mistral STT API error: %s - %s",
                         response.status,
                         error_text,
+                    )
+                    _LOGGER.debug("Full API error response: %s", error_text)
+                    _LOGGER.debug(
+                        "STT processing failed after %.3f seconds (audio read: %.3f, API: %.3f)",
+                        total_time,
+                        audio_read_time,
+                        api_request_time,
                     )
                     return SpeechResult(
                         text="",
@@ -158,13 +234,21 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
                     )
 
         except TimeoutError:
-            _LOGGER.error("Mistral STT API timeout")
+            total_time = time.time() - start_time
+            _LOGGER.error(
+                "Mistral STT API timeout after %ds (total processing time: %.3f seconds)",
+                DEFAULT_TIMEOUT,
+                total_time,
+            )
             return SpeechResult(
                 text="",
                 result=SpeechResultState.ERROR,
             )
         except Exception as e:
+            total_time = time.time() - start_time
             _LOGGER.error("Mistral STT API error: %s", e)
+            _LOGGER.debug("Full exception details", exc_info=True)
+            _LOGGER.debug("STT processing failed after %.3f seconds", total_time)
             return SpeechResult(
                 text="",
                 result=SpeechResultState.ERROR,
