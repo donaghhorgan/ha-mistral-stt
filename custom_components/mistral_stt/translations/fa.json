@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral تشخیص گفتار",
+        "description": "کلید API Mistral AI و مدل خود را برای رونویسی گفتار به متن پیکربندی کنید.",
+        "data": {
+          "api_key": "کلید API",
+          "model": "مدل"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "کلید API نامعتبر ارائه شده",
+      "cannot_connect": "نمی‌توان به API Mistral AI متصل شد",
+      "unknown": "خطای ناشناخته رخ داد"
+    },
+    "abort": {
+      "already_configured": "سرویس قبلاً پیکربندی شده است"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "گزینه‌های Mistral تبدیل گفتار به متن",
+        "description": "پیکربندی گزینه‌ها برای Mistral تبدیل گفتار به متن.",
+        "data": {
+          "model": "مدل"
+        }
+      }
+    }
+  }
+}

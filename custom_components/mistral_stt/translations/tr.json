@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Konuşma Tanıma",
+        "description": "Konuşmadan metne transkripsiyon için Mistral AI API anahtarınızı ve modelinizi yapılandırın.",
+        "data": {
+          "api_key": "API Anahtarı",
+          "model": "Model"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Geçersiz API anahtarı sağlandı",
+      "cannot_connect": "Mistral AI API'sine bağlanılamıyor",
+      "unknown": "Bilinmeyen hata oluştu"
+    },
+    "abort": {
+      "already_configured": "Hizmet zaten yapılandırılmış"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text seçenekleri",
+        "description": "Mistral Speech-to-Text için seçenekleri yapılandırın.",
+        "data": {
+          "model": "Model"
+        }
+      }
+    }
+  }
+}

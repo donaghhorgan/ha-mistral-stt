@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Spraakherkenning",
+        "description": "Configureer uw Mistral AI API-sleutel en model voor spraak-naar-tekst transcriptie.",
+        "data": {
+          "api_key": "API-sleutel",
+          "model": "Model"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Ongeldige API-sleutel opgegeven",
+      "cannot_connect": "Kan geen verbinding maken met Mistral AI API",
+      "unknown": "Onbekende fout opgetreden"
+    },
+    "abort": {
+      "already_configured": "Service is al geconfigureerd"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text opties",
+        "description": "Configureer opties voor Mistral Speech-to-Text.",
+        "data": {
+          "model": "Model"
+        }
+      }
+    }
+  }
+}

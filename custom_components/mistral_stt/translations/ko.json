@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral 음성 인식",
+        "description": "음성을 텍스트로 변환하기 위한 Mistral AI API 키와 모델을 구성하세요.",
+        "data": {
+          "api_key": "API 키",
+          "model": "모델"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "잘못된 API 키가 제공되었습니다",
+      "cannot_connect": "Mistral AI API에 연결할 수 없습니다",
+      "unknown": "알 수 없는 오류가 발생했습니다"
+    },
+    "abort": {
+      "already_configured": "서비스가 이미 구성되었습니다"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text 옵션",
+        "description": "Mistral Speech-to-Text 옵션을 구성합니다.",
+        "data": {
+          "model": "모델"
+        }
+      }
+    }
+  }
+}

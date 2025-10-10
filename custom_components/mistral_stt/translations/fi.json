@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Puheentunnistus",
+        "description": "Määritä Mistral AI API-avain ja malli puheesta tekstiksi -transkriptiota varten.",
+        "data": {
+          "api_key": "API-avain",
+          "model": "Malli"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Virheellinen API-avain annettu",
+      "cannot_connect": "Ei voida yhdistää Mistral AI API:iin",
+      "unknown": "Tuntematon virhe tapahtui"
+    },
+    "abort": {
+      "already_configured": "Palvelu on jo määritetty"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text asetukset",
+        "description": "Määritä asetukset Mistral Speech-to-Text:lle.",
+        "data": {
+          "model": "Malli"
+        }
+      }
+    }
+  }
+}

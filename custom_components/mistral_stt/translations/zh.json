@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral 语音识别",
+        "description": "配置您的 Mistral AI API 密钥和模型以进行语音转文字转录。",
+        "data": {
+          "api_key": "API 密钥",
+          "model": "模型"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "提供的 API 密钥无效",
+      "cannot_connect": "无法连接到 Mistral AI API",
+      "unknown": "发生未知错误"
+    },
+    "abort": {
+      "already_configured": "服务已配置"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral 语音转文字选项",
+        "description": "配置 Mistral 语音转文字的选项。",
+        "data": {
+          "model": "模型"
+        }
+      }
+    }
+  }
+}

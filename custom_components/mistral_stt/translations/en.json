@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Speech-to-Text",
+        "description": "Configure your Mistral AI API key and model for speech-to-text transcription.",
+        "data": {
+          "api_key": "API Key",
+          "model": "Model"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Invalid API key provided",
+      "cannot_connect": "Cannot connect to Mistral AI API",
+      "unknown": "Unknown error occurred"
+    },
+    "abort": {
+      "already_configured": "Service is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text Options",
+        "description": "Configure options for Mistral Speech-to-Text.",
+        "data": {
+          "model": "Model"
+        }
+      }
+    }
+  }
+}

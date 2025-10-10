@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Reconhecimento de Fala",
+        "description": "Configure sua chave API Mistral AI e modelo para transcrição de fala para texto.",
+        "data": {
+          "api_key": "Chave API",
+          "model": "Modelo"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Chave API inválida fornecida",
+      "cannot_connect": "Não é possível conectar à API Mistral AI",
+      "unknown": "Erro desconhecido ocorreu"
+    },
+    "abort": {
+      "already_configured": "O serviço já está configurado"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções Mistral Speech-to-Text",
+        "description": "Configure as opções para Mistral Speech-to-Text.",
+        "data": {
+          "model": "Modelo"
+        }
+      }
+    }
+  }
+}

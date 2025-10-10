@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Spracherkennung",
+        "description": "Konfigurieren Sie Ihren Mistral AI API-Schlüssel und das Modell für die Spracherkennung.",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "model": "Modell"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Ungültiger API-Schlüssel angegeben",
+      "cannot_connect": "Verbindung zur Mistral AI API nicht möglich",
+      "unknown": "Unbekannter Fehler aufgetreten"
+    },
+    "abort": {
+      "already_configured": "Service ist bereits konfiguriert"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text Optionen",
+        "description": "Konfigurieren Sie Optionen für Mistral Speech-to-Text.",
+        "data": {
+          "model": "Modell"
+        }
+      }
+    }
+  }
+}

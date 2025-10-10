@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral वाक् पहचान",
+        "description": "भाषण-से-पाठ ट्रांसक्रिप्शन के लिए अपनी Mistral AI API कुंजी और मॉडल कॉन्फ़िगर करें।",
+        "data": {
+          "api_key": "API कुंजी",
+          "model": "मॉडल"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "अमान्य API कुंजी प्रदान की गई",
+      "cannot_connect": "Mistral AI API से कनेक्ट नहीं हो सकता",
+      "unknown": "अज्ञात त्रुटि हुई"
+    },
+    "abort": {
+      "already_configured": "सेवा पहले से कॉन्फ़िगर है"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text विकल्प",
+        "description": "Mistral Speech-to-Text के लिए विकल्प कॉन्फ़िगर करें।",
+        "data": {
+          "model": "मॉडल"
+        }
+      }
+    }
+  }
+}

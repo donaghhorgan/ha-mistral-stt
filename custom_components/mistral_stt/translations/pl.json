@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Rozpoznawanie mowy",
+        "description": "Skonfiguruj swój klucz API Mistral AI i model do transkrypcji mowy na tekst.",
+        "data": {
+          "api_key": "Klucz API",
+          "model": "Model"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Podano nieprawidłowy klucz API",
+      "cannot_connect": "Nie można połączyć się z API Mistral AI",
+      "unknown": "Wystąpił nieznany błąd"
+    },
+    "abort": {
+      "already_configured": "Usługa jest już skonfigurowana"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Mistral Speech-to-Text",
+        "description": "Skonfiguruj opcje dla Mistral Speech-to-Text.",
+        "data": {
+          "model": "Model"
+        }
+      }
+    }
+  }
+}

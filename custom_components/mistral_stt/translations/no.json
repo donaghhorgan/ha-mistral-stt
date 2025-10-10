@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Talgjenkjenning",
+        "description": "Konfigurer din Mistral AI API-nøkkel og modell for tale-til-tekst transkripsjon.",
+        "data": {
+          "api_key": "API-nøkkel",
+          "model": "Modell"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Ugyldig API-nøkkel oppgitt",
+      "cannot_connect": "Kan ikke koble til Mistral AI API",
+      "unknown": "Ukjent feil oppstod"
+    },
+    "abort": {
+      "already_configured": "Tjenesten er allerede konfigurert"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text alternativer",
+        "description": "Konfigurer alternativer for Mistral Speech-to-Text.",
+        "data": {
+          "model": "Modell"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Распознавание речи",
+        "description": "Настройте ваш API-ключ Mistral AI и модель для транскрипции речи в текст.",
+        "data": {
+          "api_key": "API-ключ",
+          "model": "Модель"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Предоставлен недействительный API-ключ",
+      "cannot_connect": "Невозможно подключиться к API Mistral AI",
+      "unknown": "Произошла неизвестная ошибка"
+    },
+    "abort": {
+      "already_configured": "Сервис уже настроен"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметры Mistral Speech-to-Text",
+        "description": "Настройте параметры для Mistral Speech-to-Text.",
+        "data": {
+          "model": "Модель"
+        }
+      }
+    }
+  }
+}

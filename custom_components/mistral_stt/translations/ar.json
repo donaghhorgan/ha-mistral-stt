@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral تشخیص الکلام",
+        "description": "قم بتكوين مفتاح Mistral AI API والنموذج لنسخ الكلام إلى نص.",
+        "data": {
+          "api_key": "مفتاح API",
+          "model": "النموذج"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "تم تقديم مفتاح API غير صالح",
+      "cannot_connect": "لا يمكن الاتصال بـ API Mistral AI",
+      "unknown": "حدث خطأ غير معروف"
+    },
+    "abort": {
+      "already_configured": "الخدمة مكونة بالفعل"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "خيارات Mistral تحويل الكلام إلى نص",
+        "description": "تكوين خيارات Mistral تحويل الكلام إلى نص.",
+        "data": {
+          "model": "النموذج"
+        }
+      }
+    }
+  }
+}

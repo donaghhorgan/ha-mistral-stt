@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Rozpoznávání řeči",
+        "description": "Nakonfigurujte svůj Mistral AI API klíč a model pro přepis řeči na text.",
+        "data": {
+          "api_key": "API klíč",
+          "model": "Model"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Poskytnut neplatný API klíč",
+      "cannot_connect": "Nelze se připojit k Mistral AI API",
+      "unknown": "Došlo k neznámé chybě"
+    },
+    "abort": {
+      "already_configured": "Služba je již nakonfigurována"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Mistral Speech-to-Text",
+        "description": "Nakonfigurujte možnosti pro Mistral Speech-to-Text.",
+        "data": {
+          "model": "Model"
+        }
+      }
+    }
+  }
+}

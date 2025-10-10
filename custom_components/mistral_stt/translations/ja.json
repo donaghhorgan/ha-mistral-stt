@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral 音声認識",
+        "description": "音声からテキストへの転写のためのMistral AI APIキーとモデルを設定してください。",
+        "data": {
+          "api_key": "APIキー",
+          "model": "モデル"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "無効なAPIキーが提供されました",
+      "cannot_connect": "Mistral AI APIに接続できません",
+      "unknown": "不明なエラーが発生しました"
+    },
+    "abort": {
+      "already_configured": "サービスはすでに設定されています"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mistral Speech-to-Text オプション",
+        "description": "Mistral Speech-to-Text のオプションを設定します。",
+        "data": {
+          "model": "モデル"
+        }
+      }
+    }
+  }
+}

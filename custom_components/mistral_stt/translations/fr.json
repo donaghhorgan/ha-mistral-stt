@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mistral Reconnaissance Vocale",
+        "description": "Configurez votre clé API Mistral AI et modèle pour la transcription vocale.",
+        "data": {
+          "api_key": "Clé API",
+          "model": "Modèle"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Clé API invalide fournie",
+      "cannot_connect": "Impossible de se connecter à l'API Mistral AI",
+      "unknown": "Erreur inconnue survenue"
+    },
+    "abort": {
+      "already_configured": "Le service est déjà configuré"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options Mistral Reconnaissance Vocale",
+        "description": "Configurez les options pour Mistral Reconnaissance Vocale.",
+        "data": {
+          "model": "Modèle"
+        }
+      }
+    }
+  }
+}
