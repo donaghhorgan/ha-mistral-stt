@@ -1,7 +1,7 @@
 {
   "domain": "mistral_stt",
   "name": "Mistral Speech-to-Text",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "documentation": "https://github.com/donaghhorgan/ha-mistral-stt",
   "requirements": ["aiohttp>=3.8.0"],
   "dependencies": [],
