@@ -1,86 +1,54 @@
-# Mistral Speech-to-Text for Home Assistant
+# Mistral STT for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/custom-components/hacs)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
-A Home Assistant custom integration that provides speech-to-text functionality
-using Mistral AI's Voxtral audio transcription models.
+A Home Assistant custom component that integrates with
+[Mistral AI's Voxtral](https://mistral.ai/news/pixtral-large/) for
+high-quality speech-to-text transcription.
 
 ## Features
 
-- 🎙️ Real-time speech-to-text transcription
-- 🌍 Support for multiple languages
-- 📁 Multiple audio formats (WAV, OGG, FLAC)
-- 🔄 Async processing for optimal performance
-- ⚙️ Easy configuration through Home Assistant UI
-- 🏠 Compatible with Home Assistant Assist pipeline
-- 🔐 Secure API key management
-- 🧠 Powered by Mistral's Voxtral models with semantic understanding
-
-## Prerequisites
-
-- Home Assistant 2023.9.0 or later
-- Mistral AI API key ([Get one here](https://console.mistral.ai/))
+- High-quality speech transcription using Mistral's Voxtral models
+- Multiple languages support
+- Audio formats: WAV, OGG, FLAC, MP3
+- Semantic understanding capabilities
+- Home Assistant Assist pipeline integration
+- Configurable language and model settings
 
 ## Installation
 
-### Via HACS (Recommended)
+### Option 1: HACS (Recommended)
 
-1. **Add this repository to HACS:**
-   - Open HACS in your Home Assistant
-   - Click on "Integrations"
-   - Click the three dots in the top right corner
-   - Select "Custom repositories"
-   - Add `https://github.com/donaghhorgan/ha-mistral-stt` as repository
-   - Select "Integration" as category
-   - Click "Add"
+1. Ensure that [HACS](https://hacs.xyz/) is installed
+2. In the HACS panel, go to Integrations
+3. Click the three dots menu and select Custom repositories
+4. Add this repository URL: `https://github.com/donaghhorgan/ha-mistral-stt`
+5. Select Integration as the category and click ADD
+6. Find "Mistral STT" in the integration list and click Download
+7. Restart Home Assistant
+8. Go to Settings → Devices & Services → Add Integration
+9. Search for "Mistral STT" and enter your API key from [Mistral Platform](https://console.mistral.ai/)
 
-2. **Install the integration:**
-   - Search for "Mistral Speech-to-Text" in HACS
-   - Click "Download"
-   - Restart Home Assistant
+### Option 2: Manual Installation
 
-### Manual Installation
-
-1. Download the latest release from GitHub
-2. Extract the `custom_components/mistral_stt` folder to your
-   `custom_components` directory
+1. Download the latest release from the [releases page](https://github.com/donaghhorgan/ha-mistral-stt/releases)
+2. Extract the contents to your `custom_components/mistral_stt` directory
 3. Restart Home Assistant
-
-## Configuration
-
-### Step 1: Get Mistral AI API Key
-
-1. Visit [Mistral AI Console](https://console.mistral.ai/)
-2. Sign up or log in to your account
-3. Navigate to API keys section
-4. Create a new API key
-5. Copy the API key (you'll need it for configuration)
-
-### Step 2: Add Integration
-
-1. In Home Assistant, go to **Settings** > **Devices & Services**
-2. Click **"+ Add Integration"**
-3. Search for **"Mistral Speech-to-Text"**
-4. Enter your Mistral AI API key when prompted
-5. Click **"Submit"**
+4. Go to Settings → Devices & Services → Add Integration
+5. Search for "Mistral STT" and enter your API key from [Mistral Platform](https://console.mistral.ai/)
 
 ## Usage
 
-### With Home Assistant Assist
+Configure the STT provider in Home Assistant Assist:
 
-1. Go to **Settings** > **Voice assistants**
-2. Select your preferred assistant
-3. In the **Speech-to-text** dropdown, select **"Mistral Speech-to-Text"**
+1. Go to Settings → Voice assistants
+2. Select your assistant configuration
+3. Set Speech-to-text to "Mistral STT"
 4. Save the configuration
 
-### In Automations
-
-You can use the speech-to-text service in automations:
+Use in automations for voice command processing:
 
 ```yaml
 automation:
-  - alias: "Voice Command Processing"
+  - alias: "Process voice commands"
     trigger:
       platform: event
       event_type: speech_to_text_result
@@ -90,97 +58,54 @@ automation:
           message: "Transcribed: {{ trigger.event.data.text }}"
 ```
 
-### Supported Languages
+## Configuration Options
 
-The integration supports transcription in multiple languages, including:
+The integration supports various audio formats (WAV, OGG, FLAC, MP3) and
+multiple languages. Language detection is automatic, but you can configure:
 
-- English (en)
-- Spanish (es)
-- French (fr)
-- German (de)
-- Italian (it)
-- Portuguese (pt)
-- Russian (ru)
-- Chinese (zh)
-- Japanese (ja)
-- Korean (ko)
-- And many more...
+• **Language**: Auto-detect or specify target language
+• **Model**: Choose between available Mistral Voxtral models
+• **Timeout**: Configure request timeout settings
 
-**Note:** Mistral AI has not published an official comprehensive list of
-supported languages for Voxtral models. Language support should be verified
-through testing for your specific use case.
-
-### Supported Audio Formats
-
-- **Formats:** WAV, OGG, FLAC
-- **Codecs:** PCM, OPUS, FLAC
-- **Sample Rates:** 16kHz, 44.1kHz
-- **Channels:** Mono, Stereo
-- **Bit Rate:** 16-bit
-
-## API Information
-
-This integration uses the Mistral AI Audio Transcription API:
-
-- **Endpoint:** `https://api.mistral.ai/v1/audio/transcriptions`
-- **Documentation:** [Mistral AI Audio API](https://docs.mistral.ai/capabilities/audio/)
-- **Authentication:** Bearer token (API key)
+Advanced parameters like audio quality optimization and response format can
+be configured during setup.
 
 ## Troubleshooting
 
-### Common Issues
+• Invalid API Key: Verify your API key from the [Mistral Platform](https://console.mistral.ai/)
+• Connection Issues: Ensure Home Assistant can reach `api.mistral.ai`
+• Rate Limiting: Check your usage limits on the Mistral Platform
 
-1. **"Invalid API key" error:**
-   - Verify your API key is correct
-   - Ensure the API key has proper permissions
-   - Check if your Mistral AI account is active
-
-2. **"Cannot connect" error:**
-   - Check your internet connection
-   - Verify Home Assistant can reach external APIs
-   - Check firewall settings
-
-3. **Transcription not working:**
-   - Ensure audio format is supported
-   - Check audio quality and volume levels
-   - Verify the selected language is correct
-
-### Debug Logging
-
-To enable debug logging, add the following to your `configuration.yaml`:
+Enable debug logging by adding this to `configuration.yaml`:
 
 ```yaml
 logger:
-  default: warning
   logs:
     custom_components.mistral_stt: debug
 ```
 
-## Contributing
+## Development & Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+This project includes several development tools and linting checks to ensure
+code quality and consistency.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+### Setup
 
-## License
+```bash
+git clone https://github.com/donaghhorgan/ha-mistral-stt.git
+cd ha-mistral-stt
+uv sync --dev
+uv run pre-commit install
+```
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE)
-file for details.
+The project uses pre-commit hooks for code quality, including formatting
+(ruff), linting (mypy), and security scanning (bandit).
 
 ## Support
 
-If you find this integration useful, please consider:
+• Integration Issues: [GitHub Issues](https://github.com/donaghhorgan/ha-mistral-stt/issues)
+• API Issues: [Mistral Support](https://mistral.ai/support)
 
-- ⭐ Starring this repository
-- 🐛 Reporting issues
-- 💡 Suggesting new features
-- 🔄 Contributing code
+## License
 
-## Disclaimer
-
-This integration is not officially affiliated with Mistral AI. Use of the
-Mistral AI API is subject to their terms of service and pricing.
+GPLv3 License
