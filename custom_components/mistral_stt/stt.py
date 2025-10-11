@@ -164,15 +164,14 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
             if metadata.language:
                 data.add_field("language", metadata.language)
 
-            headers = {
-                "Authorization": f"Bearer {self._api_key[:10]}..."
-            }  # Don't log full API key
+            headers = {"Authorization": f"Bearer {self._api_key}"}
             timeout = aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT)
 
             api_request_start = time.time()
             _LOGGER.debug(
-                "Making API request to Mistral STT endpoint with timeout: %ds",
+                "Making API request to Mistral STT endpoint with timeout: %ds (API key length: %d)",
                 DEFAULT_TIMEOUT,
+                len(self._api_key),
             )
 
             async with (
