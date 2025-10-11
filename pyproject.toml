@@ -1,6 +1,6 @@
 [project]
 name = "ha-mistral-stt"
-version = "0.1.0"
+version = "1.0.0"
 description = "A Home Assistant custom component that integrates with [Mistral AI's Voxtral](https://mistral.ai/news/pixtral-large/) for high-quality speech-to-text transcription."
 readme = "README.md"
 requires-python = ">=3.12"
