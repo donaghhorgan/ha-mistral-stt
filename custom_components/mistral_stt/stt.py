@@ -1,6 +1,8 @@
 """Mistral Speech-to-Text implementation."""
 
+import io
 import logging
+import struct
 import time
 from collections.abc import AsyncIterable
 
@@ -32,6 +34,56 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def create_wav_file(pcm_data: bytes, metadata: SpeechMetadata) -> bytes:
+    """Create a WAV file from raw PCM data with proper headers.
+
+    Args:
+        pcm_data: Raw PCM audio data
+        metadata: Audio metadata containing format information
+
+    Returns:
+        bytes: Complete WAV file data with headers
+    """
+    # Get audio parameters from metadata
+    sample_rate = int(metadata.sample_rate.value)
+    bit_depth = int(metadata.bit_rate.value)
+    channels = int(metadata.channel.value)
+
+    # Calculate derived parameters
+    bytes_per_sample = bit_depth // 8
+    bytes_per_frame = bytes_per_sample * channels
+    byte_rate = sample_rate * bytes_per_frame
+
+    # Calculate data size and total file size
+    data_size = len(pcm_data)
+    file_size = 36 + data_size  # 44 byte header - 8 bytes for RIFF header
+
+    # Create WAV file in memory
+    wav_buffer = io.BytesIO()
+
+    # Write RIFF header
+    wav_buffer.write(b"RIFF")
+    wav_buffer.write(struct.pack("<I", file_size))  # File size - 8
+    wav_buffer.write(b"WAVE")
+
+    # Write fmt chunk
+    wav_buffer.write(b"fmt ")
+    wav_buffer.write(struct.pack("<I", 16))  # fmt chunk size
+    wav_buffer.write(struct.pack("<H", 1))  # Audio format (PCM)
+    wav_buffer.write(struct.pack("<H", channels))  # Number of channels
+    wav_buffer.write(struct.pack("<I", sample_rate))  # Sample rate
+    wav_buffer.write(struct.pack("<I", byte_rate))  # Byte rate
+    wav_buffer.write(struct.pack("<H", bytes_per_frame))  # Block align
+    wav_buffer.write(struct.pack("<H", bit_depth))  # Bits per sample
+
+    # Write data chunk
+    wav_buffer.write(b"data")
+    wav_buffer.write(struct.pack("<I", data_size))  # Data size
+    wav_buffer.write(pcm_data)  # PCM data
+
+    return wav_buffer.getvalue()
 
 
 async def async_setup_entry(
@@ -156,10 +208,23 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
                 self.model,
                 metadata.language,
             )
+
+            # Convert raw PCM data to proper WAV format
+            _LOGGER.debug(
+                "Converting raw PCM data to WAV format for metadata: %s",
+                metadata,
+            )
+            wav_data = create_wav_file(audio_data, metadata)
+            _LOGGER.debug(
+                "Created WAV file: %d bytes (from %d bytes PCM data)",
+                len(wav_data),
+                len(audio_data),
+            )
+
             data = aiohttp.FormData()
             data.add_field("model", self.model)
             data.add_field(
-                "file", audio_data, filename="audio.wav", content_type="audio/wav"
+                "file", wav_data, filename="audio.wav", content_type="audio/wav"
             )
             if metadata.language:
                 data.add_field("language", metadata.language)
