@@ -1,8 +1,11 @@
-name: Create Release Assets
+name: Release
 
 on:
     release:
         types: [published]
+
+permissions:
+    contents: write
 
 jobs:
     create-assets:
@@ -11,16 +14,13 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v4
 
-            - name: Create zip file
+            - name: Create release archive
               run: |
-                  zip -r mistral_stt.zip custom_components/
+                  cd custom_components
+                  zip -r ../mistral_stt.zip mistral_stt/
 
-            - name: Upload zip to release
-              uses: actions/upload-release-asset@v1
+            - name: Upload release assets
+              run: |
+                  gh release upload "${{ github.event.release.tag_name }}" mistral_stt.zip --clobber
               env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              with:
-                  upload_url: ${{ github.event.release.upload_url }}
-                  asset_path: ./mistral_stt.zip
-                  asset_name: mistral_stt.zip
-                  asset_content_type: application/zip
+                  GH_TOKEN: ${{ github.token }}
