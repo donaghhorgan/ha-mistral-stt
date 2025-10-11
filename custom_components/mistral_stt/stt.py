@@ -169,9 +169,8 @@ class MistralSpeechToTextEntity(SpeechToTextEntity):
 
             api_request_start = time.time()
             _LOGGER.debug(
-                "Making API request to Mistral STT endpoint with timeout: %ds (API key length: %d)",
+                "Making API request to Mistral STT endpoint with timeout: %ds",
                 DEFAULT_TIMEOUT,
-                len(self._api_key),
             )
 
             async with (
