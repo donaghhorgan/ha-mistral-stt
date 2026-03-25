@@ -67,14 +67,14 @@ class VersionChecker:
             requires_python = data["project"]["requires-python"]
             versions["requires-python"] = requires_python
 
-        # Check tool.mypy.python_version
+        # Check tool.ty.python_version
         if (
             "tool" in data
-            and "mypy" in data["tool"]
-            and "python_version" in data["tool"]["mypy"]
+            and "ty" in data["tool"]
+            and "python_version" in data["tool"]["ty"]
         ):
-            mypy_version = data["tool"]["mypy"]["python_version"]
-            versions["mypy"] = mypy_version
+            ty_version = data["tool"]["ty"]["python_version"]
+            versions["ty"] = ty_version
 
         # Check tool.ruff.target-version
         if (
@@ -209,12 +209,12 @@ class VersionChecker:
 
         # Check consistency
         if canonical_version:
-            # Check mypy version
-            if "mypy" in pyproject_versions:
-                mypy_version = self.extract_major_minor(pyproject_versions["mypy"])
-                if mypy_version != canonical_version:
+            # Check ty version
+            if "ty" in pyproject_versions:
+                ty_version = self.extract_major_minor(pyproject_versions["ty"])
+                if ty_version != canonical_version:
                     self.add_error(
-                        f"mypy python_version ({mypy_version}) doesn't match "
+                        f"ty python_version ({ty_version}) doesn't match "
                         f"requires-python ({canonical_version})"
                     )
 

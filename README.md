@@ -99,7 +99,7 @@ uv run pre-commit install
 ```
 
 The project uses pre-commit hooks for code quality, including formatting
-(ruff), linting (mypy), and security scanning (bandit).
+(ruff), type checking (ty), and security scanning (bandit).
 
 ## Support
 
