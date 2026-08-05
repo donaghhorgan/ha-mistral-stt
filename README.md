@@ -1,5 +1,29 @@
 # Mistral STT for Home Assistant
 
+## ⚠️ No longer maintained — superseded by ha-mistral-ai
+
+This repository is no longer maintained. It has been superseded by
+[**ha-mistral-ai**](https://github.com/donaghhorgan/ha-mistral-ai), which
+provides speech-to-text alongside a conversation agent, AI tasks and
+text-to-speech — all from a single config entry and a single API key.
+
+**Migrating is a fresh install, not an upgrade.** The two integrations use
+different Home Assistant domains (`mistral_stt` here, `mistral_ai` there), so
+your existing config entry will not carry over. To move across:
+
+1. Remove the **Mistral Speech-to-Text** integration under Settings → Devices &
+   Services, then uninstall it from HACS.
+2. In HACS, add `https://github.com/donaghhorgan/ha-mistral-ai` as a custom
+   repository with the category **Integration**, and install it.
+3. Restart Home Assistant, then add the **Mistral AI** integration and enter
+   your API key from the [Mistral Platform](https://console.mistral.ai/).
+4. Under Settings → Voice assistants, point your assistant's speech-to-text at
+   the new entity.
+
+The rest of this README is kept for reference only.
+
+---
+
 A Home Assistant custom component that integrates with
 [Mistral AI's Voxtral](https://mistral.ai/news/pixtral-large/) for
 high-quality speech-to-text transcription.
